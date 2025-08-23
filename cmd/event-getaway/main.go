@@ -7,7 +7,7 @@ import (
 	"google.golang.org/grpc"
 
 	pb "event-getaway/gen/go"
-	"event-getaway/server"
+	"event-getaway/internal/server"
 )
 
 func main() {
