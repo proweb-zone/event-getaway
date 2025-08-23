@@ -2,6 +2,8 @@
 
  Централизованный узел для маршрутизации событий между микросервисами с использованием gRPC.
 
+ Предназначен для реализации EDA+gRPC (Event Driven Architecture) при построении приложения на микросервисах.
+
 ### Эта реализация Event Gateway обеспечивает:
 
 - Централизованную маршрутизацию событий
@@ -16,10 +18,21 @@
 
 Gateway можно масштабировать горизонтально, добавив балансировщик нагрузки и общее хранилище событий.
 
-##  Deploy on docker
-```
-docker compose up -d
-```
+ *Примечание: Для реализации EDA данный микросервис должен использоваться в связке с клиентской частью (event-client)*
+
+## Deployment Docker
+
+1. Зайдите на ваш сервер через cli и скачайте репозитарий
+
+   ```
+   git clone https://github.com/proweb-zone/event-getaway
+   ```
+2. Перейдите в корень проекта и запустите docker-compose
+
+  ```
+  cd path-to-project/event-getawat
+  docker-compose up -d
+  ```
 
 ## Deployment on kubernetes
 

@@ -6,7 +6,7 @@ import (
 	"log"
 	"sync"
 
-	pb "event-getaway/gen/go"
+	pb "event-getaway/gen/go" // укажите свой путь до protobuf
 
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
@@ -20,7 +20,7 @@ type subscription struct {
 
 type EventGatewayServer struct {
 	pb.UnimplementedEventGatewayServer
-	subscribers map[string]map[string]*subscription // service -> id -> subscription
+	subscribers map[string]map[string]*subscription
 	mu          sync.RWMutex
 }
 
