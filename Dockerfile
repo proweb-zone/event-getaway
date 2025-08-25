@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine
+FROM golang:1.24.4-alpine
 
 RUN apk add --no-cache make
 
@@ -12,6 +12,6 @@ COPY . .
 
 # RUN make build
 
-RUN chmod +x /event-getaway/app/build/*
+RUN chmod +x /event-getaway/app/*
 
-CMD ["sh", "-c", "/event-getaway/app/build/event-getaway"]
+CMD ["sh", "-c", "/event-getaway/app/event-getaway"]

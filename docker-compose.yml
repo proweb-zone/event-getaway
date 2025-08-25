@@ -1,1 +1,23 @@
-# TODO
+services:
+  event-getaway:
+    container_name: event-getaway
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    networks:
+      shared-net:
+        aliases:
+          - event-getaway.shared
+    hostname: event-getaway
+    env_file:
+      - .env
+
+networks:
+  shared-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/24
+    name: shared-app-network  # Фиксированное имя
